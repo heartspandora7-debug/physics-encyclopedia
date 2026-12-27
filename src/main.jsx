@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Search, Atom, Star, Orbit, BookOpen, Bookmark, Menu, X, ArrowUpLeft, ExternalLink, ChevronLeft, Sparkles, Telescope, Zap, Thermometer, Waves, Eye, Calculator, Globe2 } from 'lucide-react';
 import './style.css';
@@ -38,7 +38,8 @@ function App(){
  const [query,setQuery]=useState('');
  const [category,setCategory]=useState('الكل');
  const [selected,setSelected]=useState(null);
- const [saved,setSaved]=useState([]);
+ const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('madar-saved-laws')||'[]')}catch{return []}});
+ useEffect(()=>{localStorage.setItem('madar-saved-laws',JSON.stringify(saved))},[saved]);
  const [tab,setTab]=useState('laws');
  const [mobile,setMobile]=useState(false);
  const filtered=useMemo(()=>laws.filter(l=>(category==='الكل'||l.category===category)&& (l.title+' '+l.desc+' '+l.category).toLowerCase().includes(query.toLowerCase())),[query,category]);
