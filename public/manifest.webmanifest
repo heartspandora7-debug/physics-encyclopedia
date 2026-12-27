@@ -1,0 +1,11 @@
+{
+  "name": "مَدار | موسوعة الفيزياء",
+  "short_name": "مَدار",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1421",
+  "theme_color": "#101827",
+  "description": "موسوعة عربية لقوانين الفيزياء والفلك تعمل دون اتصال."
+}
