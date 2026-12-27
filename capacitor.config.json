@@ -1,0 +1,9 @@
+{
+  "appId": "com.madar.physics",
+  "appName": "مَدار | موسوعة الفيزياء",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
